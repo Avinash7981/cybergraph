@@ -42,6 +42,12 @@ app.use('/api/analysis', requireAuth, requireNetworkOwnership, analysisRoutes);
 app.use('/api/monitoring', requireAuth, requireNetworkOwnership, monitoringRoutes);
 app.use('/api/simulation', requireAuth, requireNetworkOwnership, simulationRoutes);
 
+if (process.env.PUBLIC_DEMO === 'true') {
+  const publicDir = require('node:path').resolve(__dirname, '../../client/dist');
+  app.use(express.static(publicDir));
+  app.get(/^(?!\/api(?:\/|$)).*/, (_req, res) => res.sendFile(publicDir + '/index.html'));
+}
+
 // 404 fallback
 app.use((_req, res) => {
   res.status(404).json({ error: 'Not found' });

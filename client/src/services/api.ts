@@ -155,7 +155,7 @@ export const monitoringService = {
   updateNodeStatus: (networkId: string, nodeId: string, status: string) =>
     api.put(`/monitoring/networks/${networkId}/nodes/${nodeId}/status`, { status }).then(r => r.data),
   createEventSource: (networkId: string) => {
-    return new EventSource(`http://localhost:3001/api/monitoring/networks/${networkId}/stream`);
+    return new EventSource(`/api/monitoring/networks/${networkId}/stream`);
   }
 };
 
