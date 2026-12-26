@@ -2,7 +2,11 @@
 
 [Open the graph visualizer](https://cybergraph-avinash7981.onrender.com)
 
-Cybergraph is an interactive graph theory project for exploring traversal and shortest-path algorithms on manually drawn graphs. The client uses React Flow and TypeScript. Express and Prisma store the graphs for each account.
+Draw a weighted graph and compare breadth-first search, depth-first search and Dijkstra’s shortest paths.
+
+![Cybergraph — The editor connects six fictional campus locations with seven directed edges.](docs/screenshots/cybergraph.png)
+
+*The editor connects six fictional campus locations with seven directed edges.*
 
 ## Technology stack
 
